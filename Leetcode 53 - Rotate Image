@@ -1,0 +1,28 @@
+class Solution {
+    public void rotate(int[][] matrix) {
+        int rows= matrix.length;
+        int col = matrix[0].length;
+int transpose[][] = new int[col][rows]; 
+        for(int i=0; i<rows; i++){
+            for(int j=0; j< col; j++){
+                transpose[j][i]= matrix[i][j];
+            }
+        }
+         for (int i=0; i< col ; i++){
+            int l=0;
+            int r= transpose[i].length -1;
+            while(l<r){
+                int temp = transpose[i][l];
+                transpose[i][l] = transpose[i][r];
+                transpose[i][r] = temp;
+                l++;
+                r--;
+            }
+         }
+for(int i=0; i< rows; i++){
+    for(int j=0; j<col; j++){
+        matrix[i][j]= transpose[i][j];
+    }
+}
+        }
+    }
